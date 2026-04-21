@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "RMH Connect",
+    "slug": "rhm",
+    "version": "23.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "owner": "arijit26",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/706d637d-ae6b-483b-807a-f4a894cb95b0"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rmhconnect",
+      "buildNumber": "21",
+      "runtimeVersion": "2.0.0",
+      "bitcode": false  
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      },
+      "package": "com.ranimeyyamiahostel.ranimeyyamiahostel",
+      "versionCode": 25,
+      "runtimeVersion": {
+        "policy": "sdkVersion"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "706d637d-ae6b-483b-807a-f4a894cb95b0"
+      }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 34,
+            "buildToolsVersion": "33.0.0",
+            "extraDependencies": [
+              "androidx.webkit:webkit:1.14.0" 
+            ]
+          }
+        }
+      ]
+    ]
+  }
+}

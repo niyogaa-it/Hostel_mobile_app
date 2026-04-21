@@ -1,0 +1,112 @@
+import react, { useState } from "react";
+import {
+  StyleSheet,
+  Image,
+  SafeAreaView,
+  View,
+  Dimensions,
+  Text,
+  Pressable,
+  TextInput,
+  ScrollView,
+  FlatList,
+  useWindowDimensions,
+} from "react-native";
+import Sub_header from "../components/Sub_header";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import Laundry_active_component from "../components/Laundry_active_component";
+import Leave_past_component from "../components/Leave_past_component";
+import Laundry_past_component from "../components/Laundry_past_component";
+import LoadingSrc from "../components/LoadingSrc";
+
+export default function Laundry() {
+  const layout = useWindowDimensions();
+  const [number, onChangeNumber] = useState(null);
+  const [index, setIndex] = useState(0);
+  const [tab, setTab] = useState("active");
+  const [Loading, setLoading] = useState(false);
+
+  return Loading ? (
+    <LoadingSrc />
+  ) : (
+    <SafeAreaView>
+      <Header />
+      <Sub_header title="Laundry" />
+      <View
+        style={{
+          backgroundColor: "#601d6a",
+          flexDirection: "row",
+          height: 50,
+          justifyContent: "space-around",
+        }}
+      >
+        <View style={tab == "active" ? styles.active_tab : null}>
+          <Pressable
+            style={[{ justifyContent: "center" }]}
+            onPress={() => {
+              setTab("active");
+            }}
+          >
+            <Text style={[styles.text]}>Active</Text>
+          </Pressable>
+        </View>
+        <View style={tab == "past" ? styles.active_tab : null}>
+          <Pressable
+            style={[{ justifyContent: "center" }]}
+            onPress={() => {
+              setTab("past");
+            }}
+          >
+            <Text style={[styles.text]}>Past</Text>
+          </Pressable>
+        </View>
+      </View>
+      <View>
+        {tab == "active" ? (
+          <Laundry_active_component Loading={Loading} setLoading={setLoading} />
+        ) : (
+          <Laundry_past_component />
+        )}
+      </View>
+      {/* <Footer /> */}
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: "column",
+  },
+  field: {},
+  button: {
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 15,
+    paddingHorizontal: 32,
+    borderRadius: 10,
+    elevation: 1,
+    backgroundColor: "#601d6a",
+    margin: 8,
+  },
+  label: {
+    fontSize: 14,
+    lineHeight: 18,
+    letterSpacing: 0.25,
+    paddingLeft: 10,
+  },
+  text: {
+    fontSize: 16,
+    lineHeight: 21,
+    fontWeight: "bold",
+    letterSpacing: 0.25,
+    color: "white",
+    alignSelf: "center",
+  },
+  active_tab: {
+    borderColor: "#fff",
+    borderBottomWidth: 5,
+    height: 50,
+  },
+});

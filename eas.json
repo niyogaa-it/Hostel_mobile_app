@@ -1,0 +1,37 @@
+{
+  "cli": {
+    "version": ">= 2.7.1",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "extends": "production",
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "ios": {
+        "image": "macos-sequoia-15.3-xcode-16.2"
+      }
+    },
+    "production": {
+      "ios": {
+        "image": "macos-sequoia-15.3-xcode-16.2",
+        "resourceClass": "m-medium"
+      },
+      "android": {}
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "niyogaa.it@gmail.com",
+        "ascAppId": "6446342042",
+        "appleTeamId": "4GM67QA8BQ"
+      }
+    }
+  }
+}
