@@ -1,35 +1,33 @@
 import moment from "moment";
 // import { MaterialIcons } from '@expo/vector-icons';
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react, { useState, useEffect, useRef } from "react";
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
   Pressable,
-  ActivityIndicator,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
-  Linking,
+  Alert,
+  Modal,
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
-import getWaterCan from "../../query/get_water_can";
 import helpers from "../../mics/helpers";
 import { useNavigation } from "@react-navigation/native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
-import AntDesign from "react-native-vector-icons/AntDesign";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
-import getSubscription from "../../query/get_subscriptions";
-import { getSubscribeMyPlanDetails } from "../../query/get_subscriptions";
-import * as WebBrowser from "expo-web-browser";
+import getSubscription, { getSubscribeMyPlanDetails } from "../../query/get_subscriptions";
 import LoadingSrc from "../components/LoadingSrc";
 import axios from "axios";
+import { SafeAreaView } from "react-native-safe-area-context";
+import WebView from "react-native-webview";
+
+const paymentSuccessPath = "/RegisterSuccess";
+const paymentFailurePath = "/RegisterFailure";
+
 export default function Subscription(props) {
   moment.locale("en");
 
@@ -37,16 +35,28 @@ export default function Subscription(props) {
 
   // const navigation = useNavigation();
   const [data, onChangeLeave] = react.useState(null);
-  const [planType, setPlanType] = React.useState("Monthly");
+  const [planType, setPlanType] = react.useState("Monthly");
   const [expireDate, onChangeExpire] = react.useState("");
   const [loading, setLoading] = useState(false);
+  const [paymentInProgress, setPaymentInProgress] = useState(false);
+  const [paymentInProgressItemId, setPaymentInProgressItemId] = useState(null);
+  const [paymentUrl, setPaymentUrl] = useState(null);
+  const paymentInProgressRef = useRef(false);
+  const paymentCompletionRef = useRef(null);
 
   const [planList, setPlanList] = useState([]);
-  // var baseURL = "https://api.ranimeyyammaihostel.org";
-  var baseURL= "http://hostelapi.indusnettechnologies.com:8105";
+  // const baseURL = "https://api.ranimeyyammaihostel.org";
+  const baseURL = "http://hostelapi.indusnettechnologies.com:8105";
 
   useEffect(() => {
     getData("Monthly");
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      paymentCompletionRef.current?.({ type: "cancel" });
+      paymentCompletionRef.current = null;
+    };
   }, []);
   function getData(type) {
     setLoading(true);
@@ -59,7 +69,7 @@ export default function Subscription(props) {
           onChangeLeave(res);
           onChangeExpire(data.end_date);
         }
-        console.log(data);
+        console.log('dadadad' ,data, loading);
         // onChangeLeave(res);
         // onCHangeEvent(true);
       } else {
@@ -81,10 +91,25 @@ export default function Subscription(props) {
   }
 
   async function payment(details) {
-    console.log("OnclickPAy==>", details);
-    console.log("Student Data==>", data);
-    let token = await helpers.getToken();
+    if (paymentInProgressRef.current) {
+      return;
+    }
+
+    if (!data) {
+      Alert.alert("Payment unavailable", "Your student details are still loading. Please try again.");
+      return;
+    }
+
+    paymentInProgressRef.current = true;
+    setPaymentInProgress(true);
+    setPaymentInProgressItemId(details.id);
+
     try {
+      const token = await helpers.getToken();
+      if (!token) {
+        throw new Error("Your session has expired. Please log in again.");
+      }
+
       var obj = {
         amount: details?.to_pay,
         productinfo: details.id,
@@ -92,45 +117,95 @@ export default function Subscription(props) {
         phone: data.SmobNo,
         email: data.StudEmail,
         user_id: data.id,
-      };
-      console.log("Payment Payload==>", JSON.stringify(obj, null, 2));
-      var headers = {
-        "auth-token": token,
-        "Content-Type": "application/json",
+        source: 'mobile',
       };
 
-      let config = {
-        method: "post",
-        url: baseURL + "/admin/un/secure/easebuzz",
-        headers: headers,
-        data: obj,
-      };
+      const response = await axios.post(
+        baseURL + "/admin/un/secure/orangepg/mobile",
+        obj,
+        {
+          headers: {
+            "auth-token": token,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      const responseData = response?.data;
+      const paymentUrl = responseData?.data?.payment_url;
 
-      axios
-        .request(config)
-        .then((res) => {
-          console.log(JSON.stringify(res.data));
-          makePayment(res?.data?.data?.trim());
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    } catch (error) {}
+      if (responseData?.status !== 200 || !paymentUrl) {
+        throw new Error(responseData?.message || "Unable to create the payment link.");
+      }
+
+      await makePayment(paymentUrl);
+    } catch (error) {
+      const message = error?.response?.data?.message || error?.message;
+      Alert.alert("Payment failed", message || "Unable to start payment. Please try again.");
+    } finally {
+      paymentInProgressRef.current = false;
+      setPaymentInProgress(false);
+      setPaymentInProgressItemId(null);
+    }
   }
-  const makePayment = async (pay_token) => {
-    // const url = `https://pay.easebuzz.in/pay/${pay_token}`;
-    const url = `https://testpay.easebuzz.in/pay/${pay_token}`;
 
-    // const url = `https://connect.ranimeyyammaihostel.org/monthly_payments/${token}/${planDetails.to_pay}/${planDetails.id}`;
+  const getPaymentResult = (url) => {
+    try {
+      const { pathname } = new URL(url);
 
-    const supported = await Linking.canOpenURL(url);
+      if (pathname === paymentSuccessPath) {
+        return { type: "success" };
+      }
 
-    if (supported) {
-      // Opening the link with some app, if the URL scheme is "http" the web link should be opened
-      // by some browser in the mobile
-      await Linking.openURL(url);
-    } else {
-      Alert.alert(`Don't know how to open this URL: ${url}`);
+      if (pathname === paymentFailurePath) {
+        return { type: "failure" };
+      }
+    } catch {
+      // Ignore malformed URLs and let the WebView continue loading them.
+    }
+
+    return null;
+  };
+
+  const finishPayment = (url) => {
+    const result = getPaymentResult(url);
+    if (!result || !paymentCompletionRef.current) {
+      return false;
+    }
+
+    const complete = paymentCompletionRef.current;
+    paymentCompletionRef.current = null;
+    setPaymentUrl(null);
+    complete(result);
+    return true;
+  };
+
+  const cancelPayment = () => {
+    const complete = paymentCompletionRef.current;
+    paymentCompletionRef.current = null;
+    setPaymentUrl(null);
+    complete?.({ type: "cancel" });
+  };
+
+  const makePayment = async (url) => {
+    const result = await new Promise((resolve) => {
+      paymentCompletionRef.current = resolve;
+      setPaymentUrl(url);
+    });
+
+    try {
+      if (result.type === "cancel") {
+        return;
+      }
+
+      if (result.type === "success") {
+        Alert.alert("Payment successful", "Your payment has been submitted successfully.");
+      } else if (result.type === "failure") {
+        Alert.alert("Payment failed", "The payment gateway could not complete the payment.");
+      }
+    } catch {
+      Alert.alert("Payment failed", "Unable to open the payment page. Please try again.");
+    } finally {
+      getData(planType);
     }
   };
   const detailsView = (planDetails) => {
@@ -142,25 +217,20 @@ export default function Subscription(props) {
   const upperCaseTest = (str) => {
     return str.toLowerCase().replace(/\b\w/g, (char) => char.toUpperCase());
   };
-  return data == null || loading ? (
+
+  return loading ? (
     <LoadingSrc />
   ) : (
-    // :
-    // data.length == 0 ?
-    // (
-
-    // )
-
-    <View
-      style={{
-        marginTop: 0,
-        height: "100%",
-        backgroundColor: "#fff",
-      }}
-    >
+    <>
+      <SafeAreaView
+        style={{
+          flex: 1,
+          backgroundColor: "#fff",
+        }}
+      >
       <Header />
       <Sub_header title="Payment Details" />
-      <ScrollView style={{ height: "auto" }}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
         {/* <Pressable
           onPress={() => {
             navigation.navigate("SubscribeMyPlan");
@@ -199,17 +269,9 @@ export default function Subscription(props) {
         {planList.length == 0 ? (
           <Pressable style={styles.row}>
             <View style={styles.field}>
-              <View
-                style={{
-                  width: 70,
-                  height: 70,
-                  borderRadius: 70,
-                  justifyContent: "flex-start",
-                  left: -8,
-                }}
-              >
+              <View style={styles.menuIcon}>
                 <Image
-                  style={{ height: "110%", width: "110%" }}
+                  style={{ height: "70%", width: "70%" }}
                   source={require("../../assets/temp_icons/icons15.png")}
                 />
               </View>
@@ -235,18 +297,11 @@ export default function Subscription(props) {
             style={styles.row}
           >
             <View style={styles.field}>
-              <View
-                style={{
-                  width: 70,
-                  height: 70,
-                  borderRadius: 70,
-                  justifyContent: "flex-start",
-                  left: -8,
-                }}
-              >
+              <View style={styles.menuIcon}>
                 <Image
-                  style={{ height: "110%", width: "110%" }}
+                  style={{ height: "70%", width: "70%" }}
                   source={require("../../assets/temp_icons/icons15.png")}
+                  resizeMode="contain"
                 />
               </View>
               <Text style={styles.label}>All Dues</Text>
@@ -256,19 +311,18 @@ export default function Subscription(props) {
                   alignItems: "center",
                   alignSelf: "center",
                 }}
-                name="arrow-forward-ios"
-                size={35}
+                name="keyboard-arrow-down"
+                size={30}
                 color="#ccc"
               />
             </View>
           </Pressable>
         )}
+
         {planList.length > 0
           ? planList.map((item) => {
-              console.log("item", item);
-
               return (
-                <View style={styles.cardContainer}>
+                <View style={styles.cardContainer} key={item?.id}>
                   <View style={styles.cardHeader}>
                     <MaterialIcons name="receipt" size={24} color="#5F1E6A" />
                     <Text style={styles.planTypeText}>
@@ -310,9 +364,14 @@ export default function Subscription(props) {
                     </Pressable>
                     <Pressable
                       style={styles.payBtn}
+                      disabled={paymentInProgress}
                       onPress={() => payment(item)}
-                    >
-                      <Text style={styles.payBtnTxt}>Pay Now</Text>
+                      >
+                      <Text style={styles.payBtnTxt}>
+                        {paymentInProgressItemId === item.id
+                          ? "Opening..."
+                          : "Pay Now"}
+                      </Text>
                     </Pressable>
                   </View>
                 </View>
@@ -353,39 +412,7 @@ export default function Subscription(props) {
             />
           </View>
         </Pressable> */}
-        <Pressable
-          onPress={() => {
-            navigation.navigate("Transaction_History");
-          }}
-          style={styles.row}
-        >
-          <View style={styles.field}>
-            <View
-              style={{
-                width: 70,
-                height: 70,
-                borderRadius: 70,
-                justifyContent: "flex-start",
-              }}
-            >
-              <Image
-                style={{ height: "100%", width: "100%" }}
-                source={require("../../assets/temp_icons/icons16.png")}
-              />
-            </View>
-            <Text style={styles.label}>Transaction History</Text>
-            <MaterialIcons
-              style={{
-                alignContent: "center",
-                alignItems: "center",
-                alignSelf: "center",
-              }}
-              name="arrow-forward-ios"
-              size={35}
-              color="#ccc"
-            />
-          </View>
-        </Pressable>
+
         {/*    <Pressable
           onPress={() => {
             navigation.navigate("Help");
@@ -419,12 +446,83 @@ export default function Subscription(props) {
             />
           </View>
         </Pressable> */}
+        <Pressable
+          onPress={() => {
+            navigation.navigate("Transaction_History");
+          }}
+          style={styles.row}
+        >
+          <View style={styles.field}>
+            <View style={styles.menuIcon}>
+              <Image
+                style={{ height: "70%", width: "70%" }}
+                source={require("../../assets/temp_icons/icons16.png")}
+                resizeMode="contain"
+              />
+            </View>
+            <Text style={styles.label}>Transaction History</Text>
+            <MaterialIcons
+              style={{
+                alignContent: "center",
+                alignItems: "center",
+                alignSelf: "center",
+              }}
+              name="arrow-forward-ios"
+              size={35}
+              color="#ccc"
+            />
+          </View>
+        </Pressable>
       </ScrollView>
-    </View>
+      </SafeAreaView>
+      <Modal
+        animationType="slide"
+        visible={Boolean(paymentUrl)}
+        onRequestClose={cancelPayment}
+      >
+        <SafeAreaView style={styles.paymentBrowser}>
+          <Pressable style={styles.closePaymentBrowser} onPress={cancelPayment}>
+            <Text style={styles.closePaymentBrowserText}>Close</Text>
+          </Pressable>
+          {paymentUrl && (
+            <WebView
+              source={{ uri: paymentUrl }}
+              style={styles.paymentWebView}
+              // Block the terminal page: finishing the payment also dismisses this modal.
+              onShouldStartLoadWithRequest={(request) => !finishPayment(request.url)}
+              onNavigationStateChange={(navigationState) => {
+                finishPayment(navigationState.url);
+              }}
+              onError={() => {
+                cancelPayment();
+                Alert.alert("Payment failed", "Unable to load the payment page. Please try again.");
+              }}
+            />
+          )}
+        </SafeAreaView>
+      </Modal>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
+  paymentBrowser: {
+    flex: 1,
+    backgroundColor: "#fff",
+  },
+  closePaymentBrowser: {
+    alignSelf: "flex-end",
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+  },
+  closePaymentBrowserText: {
+    color: "#5F1E6A",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  paymentWebView: {
+    flex: 1,
+  },
   container: {
     height: (windowHeight * 50) / 50,
     flexDirection: "column",
@@ -432,7 +530,7 @@ const styles = StyleSheet.create({
   field: {
     flexDirection: "row",
     justifyContent: "space-evenly",
-    alignItems: "flex-start",
+    alignItems: 'center',
   },
   row: {
     // height: 80,
@@ -611,4 +709,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
   },
+  menuIcon: {
+                  width: 70,
+                  height: 70,
+                  borderRadius: 70,
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }
 });

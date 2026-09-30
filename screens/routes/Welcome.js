@@ -6,7 +6,6 @@ import {
   Dimensions,
   Text,
   Pressable,
-  Platform,
 } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -28,43 +27,43 @@ export default function Welcome({ navigation }) {
   return (
     <SafeAreaView style={styles.container}>
       {/* <View> */}
-        <Image
-          source={require('../../assets/temp_icons/logo.png')}
-          style={{ width: 280, height: 80 }}
-        />
-        <Text style={styles.heading}>Please Login As {value ? value : null}</Text>
-        <Dropdown
-          style={[styles.dropdown, isFocus && { borderColor: 'blue' }]}
-          placeholderStyle={styles.placeholderStyle}
-          selectedTextStyle={styles.selectedTextStyle}
-          inputSearchStyle={styles.inputSearchStyle}
-          iconStyle={styles.iconStyle}
-          data={data}
-          // search
-          maxHeight={400}
-          labelField="label"
-          valueField="value"
-          placeholder={!isFocus ? 'Select Type' : '...'}
-          //searchPlaceholder="Search..."
-          value={value}
-          onFocus={() => setIsFocus(true)}
-          onBlur={() => setIsFocus(false)}
-          onChange={item => {
-            setValue(item.value);
-            setIsFocus(false);
-          }}
-          renderLeftIcon={() => (
-            <AntDesign
-              style={styles.icon}
-              color={isFocus ? '#000' : '#601d6a'}
-              name="Safety"
-              size={25}
-            />
-          )}
-        />
-        { value ? <Auth_component type={value}/>: null }
+      <Image
+        source={require("../../assets/temp_icons/logo.png")}
+        style={{ width: 280, height: 80 }}
+      />
+      <Text style={styles.heading}>Please Login As {value ? value : null}</Text>
+      <Dropdown
+        style={[styles.dropdown, isFocus && { borderColor: "blue" }]}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        data={data}
+        // search
+        maxHeight={400}
+        labelField="label"
+        valueField="value"
+        placeholder={!isFocus ? "Select Type" : "..."}
+        //searchPlaceholder="Search..."
+        value={value}
+        onFocus={() => setIsFocus(true)}
+        onBlur={() => setIsFocus(false)}
+        onChange={(item) => {
+          setValue(item.value);
+          setIsFocus(false);
+        }}
+        renderLeftIcon={() => (
+          <AntDesign
+            style={styles.icon}
+            color={isFocus ? "#000" : "#601d6a"}
+            name="safety"
+            size={25}
+          />
+        )}
+      />
+      {value ? <Auth_component type={value} /> : null}
       {/* </View> */}
-     </SafeAreaView>
+    </SafeAreaView>
   );
 }
 

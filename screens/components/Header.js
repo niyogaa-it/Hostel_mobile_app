@@ -3,31 +3,24 @@ import {
   Dimensions,
   View,
   Image,
-  SafeAreaView,
   Text,
   Pressable,
 } from "react-native";
-const { width } = Dimensions.get("window");
-const height = width * 0.3052;
 import Icon from "react-native-vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
 import helpers from "../../mics/helpers";
 import moment from "moment";
-import { useEffect } from "react";
 import getNotifications from "../../query/get_notification";
-import react from "react";
-import { useState } from "react/cjs/react.production.min";
+import react, { useEffect } from "react";
+const { width } = Dimensions.get("window");
 
 function Header() {
   const navigation = useNavigation();
-  // const navigation = useNavigation();
   moment.locale("en");
-  // const navigation = useNavigation();
   const [listOfLeaves, onChangeLeave] = react.useState([]);
   const [unseen, onChangeUnSeen] = react.useState(0);
   const [isEvennt, onCHangeEvent] = react.useState(false);
   const [loading, setLoading] = react.useState(false);
-  // const [number, onChangeNumber] = useState(null);
   useEffect(() => {
     getData();
     const willFocusSubscription = navigation.addListener("focus", () => {
@@ -47,9 +40,6 @@ function Header() {
           onCHangeEvent(true);
           onChangeUnSeen(data.unseen);
         }
-
-        // onChangeLeave(res);
-        // onCHangeEvent(true);
       } else {
         console.log("error");
         alert(data.message);
@@ -57,8 +47,8 @@ function Header() {
     });
   }
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.box}>
+    <View style={styles.container}>
+      <View>
         <Icon
           name="menu"
           size={30}
@@ -73,12 +63,12 @@ function Header() {
           }}
         />
       </View>
-      <View style={[styles.box]}>
+     
         <Image
           source={require("../../assets/temp_icons/logo.png")}
           style={{ width: 210, height: 90 }}
         />
-      </View>
+     
       <Pressable
         onPress={() => {
           navigation.navigate("Notification", {
@@ -86,7 +76,6 @@ function Header() {
             unseen: unseen,
           });
         }}
-        style={styles.box}
       >
         <Icon name="notifications" size={30} color="#601d6a" />
         {unseen > 0 ? (
@@ -109,7 +98,7 @@ function Header() {
                 justifyContent: "center",
                 color: "#FFFFFF",
                 fontWeight: "bold",
-                fontSize: 8,
+                fontSize: 12,
               }}
             >
               {unseen}
@@ -117,22 +106,16 @@ function Header() {
           </View>
         ) : null}
       </Pressable>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 10,
     flexDirection: "row",
     justifyContent: "space-evenly",
-    maxHeight: 100,
-    maxWidth: width,
+    alignItems: "center",
   },
-  box: {
-    justifyContent: "center",
-    alignSelf: "center",
-    marginTop: 12,
-  },
+ 
 });
 export default Header;

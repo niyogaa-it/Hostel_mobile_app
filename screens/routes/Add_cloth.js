@@ -1,8 +1,6 @@
-import react, { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
@@ -10,6 +8,7 @@ import {
   TextInput,
   ScrollView,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import Sub_header from "../components/Sub_header";
@@ -225,8 +224,10 @@ export default function Add_cloth() {
                           handleChangeQuantity(index, text)
                         }
                         // value={item.value}
-                        placeholder="1"
+                        placeholder="0"
+                        placeholderTextColor="#a0a0a0"
                         keyboardType="numeric"
+                        maxLength={2}
                       />
                     </View>
                     {/* <View>
@@ -363,8 +364,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   input_box: {
-    height: 30,
-    width: 50,
+    height: 50,
+    width: 100,
     fontSize: 20,
     alignSelf: "center",
     alignContent: "center",
@@ -373,6 +374,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#ccc",
     margin: 10,
     paddingHorizontal: 20,
+    borderRadius: 10,
     // alignItems: 'center'
   },
 });

@@ -1,14 +1,11 @@
-import react, { useState } from "react";
+import { useState } from "react";
 import {
   StyleSheet,
-  Image,
   View,
   Dimensions,
   Text,
   Pressable,
   TextInput,
-  KeyboardAvoidingView,
-  TouchableWithoutFeedback,
   ScrollView,
   ActivityIndicator,
 } from "react-native";
@@ -16,8 +13,6 @@ import { useNavigation } from "@react-navigation/native";
 import Icon from "react-native-vector-icons/Fontisto";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
-import remoteRequest from "../../mics/helpers";
-// import studentLogin from '../../query/get_student_details';
 import helpers from "../../mics/helpers";
 
 function Auth_component(props) {
@@ -69,7 +64,7 @@ function Auth_component(props) {
           }
         } else {
           try {
-            var res = await helpers.postMethod(
+            const res = await helpers.postMethod(
               "/student/un/secure/guardian/login",
               { phone_number: mobile }
             );
@@ -95,7 +90,7 @@ function Auth_component(props) {
   };
   return (
     // <KeyboardAvoidingView behavior='height'>
-    <ScrollView>
+    <ScrollView style={styles.container}>
       {/* <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}> */}
       <View>
         <Text style={styles.heading}>
@@ -143,11 +138,8 @@ function Auth_component(props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    flexDirection: "column",
-    height: windowHeight,
-    width: windowWidth,
-    alignItems: "center",
-    justifyContent: "center",
+    width: '100%',
+    paddingHorizontal: 16,
   },
   heading: {
     flexDirection: "row",
@@ -159,6 +151,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
     paddingVertical: 12,
     paddingHorizontal: 3,
+    marginTop: 32,
   },
   button: {
     alignItems: "center",

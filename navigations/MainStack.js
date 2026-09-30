@@ -3,7 +3,6 @@ import  { useState, useEffect, useContext, useRef } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { navigationRef, isReadyRef } from './RootNavigation';
-import { Context } from '../context/AppContext';
 //? Comm Routes
 import Empty from '../screens/routes/Empty';
 import Welcome from '../screens/routes/Welcome';
@@ -46,8 +45,10 @@ import SubscribeMyPlan from '../screens/routes/SubscribeMyPlan';
 import MonthlyPayment from '../screens/routes/MonthlyPayment';
 import PayDetails from '../screens/routes/PayDetails';
 import RulesAndRegulations from '../screens/routes/Rules_pdf';
+import TermsConditions from "../screens/routes/TermsScreen";
 import VegEgg from '../screens/routes/VegEgg';
 import NonVeg2 from '../screens/routes/NonVeg2';
+import { StatusBar } from 'expo-status-bar';
 
 const RootStack = createStackNavigator();
 
@@ -98,6 +99,7 @@ function MainStack() {
     Transaction_History: Transaction_History,
     Explore: Explore,
     Help:Help,
+    TermsConditions: TermsConditions,
   };
 
   return (
@@ -107,6 +109,7 @@ function MainStack() {
         isReadyRef.current = true;
       }}
     >
+      <StatusBar style='dark'/>
       <RootStack.Navigator
         initialRouteName="Empty"
         screenOptions={{

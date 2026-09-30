@@ -1,11 +1,9 @@
 import moment from "moment";
 // import { MaterialIcons } from '@expo/vector-icons';
-import react, { useCallback, useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react, { useCallback, useState, useEffect, useContext } from "react";
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
   Linking,
   Dimensions,
@@ -16,6 +14,7 @@ import {
   ScrollView,
   useWindowDimensions,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import TextFieldNumeric from "../../Components/TextFieldNumeric";
 import TextField from "../../Components/TextField";
 import Header from "../components/Header";
@@ -33,7 +32,6 @@ import getSubscription, {
 } from "../../query/get_subscriptions";
 import * as WebBrowser from "expo-web-browser";
 import LoadingSrc from "../components/LoadingSrc";
-import style from "react-native-datepicker/style";
 import { format } from "date-fns";
 import axios from "axios";
 
@@ -95,9 +93,9 @@ export default function MonthlyPayment(props) {
       };
       axios
         .post(
-          "http://hostelapi.indusnettechnologies.com:8105/admin/un/secure/easebuzz",
+          "https://api.ranimeyyammaihostel.org/admin/un/secure/easebuzz",
           obj,
-          headers
+          headers,
         )
         .then((res) => {
           makePayment(res?.data?.data);
@@ -106,7 +104,7 @@ export default function MonthlyPayment(props) {
   }
   const makePayment = async (pay_token) => {
     let token = await helpers.getToken();
-    const url = `https://testpay.easebuzz.in/pay/${pay_token}`;
+    const url = `https://pay.easebuzz.in/pay/${pay_token}`;
 
     // const url = `https://connect.ranimeyyammaihostel.org/monthly_payments/${token}/${planDetails.to_pay}/${planDetails.id}`;
 

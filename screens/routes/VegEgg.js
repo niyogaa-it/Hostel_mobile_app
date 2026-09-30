@@ -1,28 +1,23 @@
-import react, { useState } from 'react';
+import  {useState, useEffect } from 'react';
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
-  Pressable,
-  TextInput,
   ScrollView
 } from 'react-native';
-import { Dropdown } from 'react-native-element-dropdown';
+import { SafeAreaView } from 'react-native-safe-area-context';
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 import Sub_header from '../components/Sub_header';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import getMeals from '../../query/get_meal';
-import React, { useEffect, useContext } from 'react';
 export default function VegEgg() {
-  const [breakfast, ChangeName] = react.useState(null);
-  const [lunch, ChangeRoom] = react.useState(null);
-  const [dinner, ChangeNumber] = react.useState(null);
-  const [snacks, ChangeSnacks] = react.useState(null);
+  const [breakfast, ChangeName] = useState(null);
+  const [lunch, ChangeRoom] = useState(null);
+  const [dinner, ChangeNumber] = useState(null);
+  const [snacks, ChangeSnacks] = useState(null);
  
   useEffect(() => {
     getMeals().then(data => {
@@ -46,7 +41,7 @@ export default function VegEgg() {
     }}>
       <Header />
       <Sub_header title="Eggetarian Plan 2" />
-      <ScrollView style={{ marginBottom: "60%", height: "auto", padding: 10 }}>
+      <ScrollView style={{ padding: 10 }}>
         <View style={{ marginTop: 5, height: "auto" }}>
           <View style={styles.field}>
             <Text style={styles.label}>Breakfast</Text>

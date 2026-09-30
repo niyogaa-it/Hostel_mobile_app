@@ -66,7 +66,6 @@ export default function Laundry_active_component({ Loading, setLoading }) {
   }
 
   return (
-    <>
       <View
         style={{
           marginTop: 0,
@@ -75,7 +74,6 @@ export default function Laundry_active_component({ Loading, setLoading }) {
         }}
       >
         <ScrollView>
-          {console.log("loading>>>", Loading)}
           <View
             style={{
               marginTop: 20,
@@ -136,18 +134,16 @@ export default function Laundry_active_component({ Loading, setLoading }) {
               >
                 <Text style={styles.text}>+ Add Clothes</Text>
               </Pressable>
-            )}
+             )} 
           </View>
           {listOfLeaves.map((item, key) => {
             if (item.status == "1") {
               return <LaundryCard item={item} key={key} />;
-            } else {
-              <></>;
-            }
+            } 
           })}
         </ScrollView>
       </View>
-    </>
+
   );
 }
 

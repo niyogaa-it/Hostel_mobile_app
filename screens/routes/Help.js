@@ -4,14 +4,12 @@ import react, { useState } from 'react';
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
-  Pressable,
-  TextInput,
   ScrollView
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/Ionicons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';

@@ -2,15 +2,13 @@ import react, { useEffect, useState } from 'react';
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
-  Pressable,
   TextInput,
   ScrollView,
-  ImageBackground
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Dropdown } from 'react-native-element-dropdown';
 const windowWidth = Dimensions.get('window').width;

@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
@@ -17,6 +15,7 @@ import helpers from "../../mics/helpers";
 import Header from "../components/Header";
 import LoadingSrc from "../components/LoadingSrc";
 import Sub_header from "../components/Sub_header";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -39,10 +38,9 @@ export default function Add_emergency({}) {
   return loading ? (
     <LoadingSrc />
   ) : (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
+       flex:1,
         backgroundColor: "#fff",
       }}
     >
@@ -77,7 +75,7 @@ export default function Add_emergency({}) {
                   <AntDesign
                     style={styles.icon}
                     color={isFocus ? "#000" : "#601d6a"}
-                    name="Safety"
+                    name="safety"
                     size={25}
                   />
                 )}
@@ -92,6 +90,7 @@ export default function Add_emergency({}) {
               />
               <Pressable
                 style={[styles.button, { justifyContent: "center" }]}
+                disabled={!value || !problem}
                 onPress={async () => {
                   setLoading(true);
                   // console.log(dateFrom);
@@ -124,7 +123,7 @@ export default function Add_emergency({}) {
           </View>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
   // <SafeAreaView style={styles.container}>
   //     <View>
@@ -209,7 +208,6 @@ const styles = StyleSheet.create({
   dropdown: {
     marginVertical: 10,
     height: 60,
-
     borderColor: "#601d6a",
     borderWidth: 0.5,
     borderRadius: 8,
@@ -266,10 +264,12 @@ const styles = StyleSheet.create({
     color: "white",
   },
   input: {
-    // height: 80,
-    margin: 10,
-    borderWidth: 1,
-    padding: 10,
-    borderColor: "#ccc",
+    marginVertical: 10,
+    minHeight: 60,
+    borderWidth: 0.5,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderColor: "#601d6a",
+    borderRadius: 8,
   },
 });

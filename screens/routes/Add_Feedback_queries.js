@@ -1,8 +1,6 @@
 import react, { useState, useEffect } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
@@ -10,13 +8,13 @@ import {
   TextInput,
   ScrollView,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Dropdown } from "react-native-element-dropdown";
-import getFeedback from "../../query/get_feedback";
+import { getFeedback } from "../../query/get_feedback";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import Sub_header from "../components/Sub_header";
 import Header from "../components/Header";
-import Footer from "../components/Footer";
 import helpers from "../../mics/helpers";
 import LoadingSrc from "../components/LoadingSrc";
 
@@ -27,21 +25,18 @@ export default function Feedback_queries(props) {
   const [isPlanFocus, setIsPlan] = useState(false);
   const [listOfLeaves, onChangeLeave] = react.useState([]);
   const [isEvennt, onCHangeEvent] = react.useState(false);
-
   const [loading, setLoading] = useState(false);
+  
  async function getData() {
-    setLoading(false);
-  await  getFeedback().then((data) => {
+  setLoading(true);
+  await getFeedback().then((data) => {
       if (data.status === 200) {
-        setLoading(true);
+        setLoading(false);
         var res = data.result;
         if (res != undefined) {
           onChangeLeave(res);
           onCHangeEvent(true);
         }
-
-        // onChangeLeave(res);
-        // onCHangeEvent(true);
       } else {
         setLoading(false);
         console.log("error");
@@ -57,6 +52,8 @@ export default function Feedback_queries(props) {
 
     return willFocusSubscription;
   }, []);
+
+  
   const data = [
     { label: "Account", value: "Account" },
     { label: "Payments", value: "Payments" },
@@ -181,7 +178,6 @@ export default function Feedback_queries(props) {
           </Text>
         </Pressable>
 
-        {console.log("xxxxxxxxxxxxx?", listOfLeaves)}
         <Text
           style={{
             fontSize: 15,

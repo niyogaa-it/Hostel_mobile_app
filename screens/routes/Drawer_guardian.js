@@ -2,26 +2,23 @@ import { MaterialIcons } from '@expo/vector-icons';
 import {
   View,
   Text,
-  Image,
   TouchableOpacity,
   ScrollView,
-  Dimensions,
-  SafeAreaView,
   StyleSheet,
 } from 'react-native';
 import Header from '../components/Header';
 import Sub_header from '../components/Sub_header';
 import { StackActions, useNavigation } from '@react-navigation/native';
 import helpers from '../../mics/helpers';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 
 function Drawer_guardian() {
   const navigation = useNavigation();
 
   return (
-    <View style={{
-      marginTop: 0,
-      height: "100%",
+    <SafeAreaView style={{
+     flex:1,
       backgroundColor: "#fff"
     }}>
       <Header />
@@ -37,7 +34,7 @@ function Drawer_guardian() {
                 <Text style={styles.label}>Payment Records</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color='#ccc' />
+              <MaterialIcons name="arrow-forward-ios" size={24} color='#ccc' />
             </View>
           </View>
         </TouchableOpacity>
@@ -50,7 +47,7 @@ function Drawer_guardian() {
                 <Text style={styles.label}>Attendance records</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color='#ccc' />
+              <MaterialIcons name="arrow-forward-ios" size={24} color='#ccc' />
             </View>
           </View>
         </TouchableOpacity>
@@ -63,7 +60,7 @@ function Drawer_guardian() {
                 <Text style={styles.label}>Leave application</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color='#ccc' />
+              <MaterialIcons name="arrow-forward-ios" size={24} color='#ccc' />
             </View>
           </View>
         </TouchableOpacity>
@@ -76,7 +73,7 @@ function Drawer_guardian() {
                 <Text style={styles.label}>My profile</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color='#ccc' />
+              <MaterialIcons name="arrow-forward-ios" size={24} color='#ccc' />
             </View>
           </View>
         </TouchableOpacity>
@@ -95,12 +92,12 @@ function Drawer_guardian() {
                 <Text style={styles.label}>Logout</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color='#ccc' />
+              <MaterialIcons name="arrow-forward-ios" size={24} color='#ccc' />
             </View>
           </View>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   )
 }
 

@@ -2,16 +2,12 @@ import react, { useState } from "react";
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
-  Dimensions,
   Text,
   Pressable,
-  TextInput,
-  ScrollView,
-  FlatList,
   useWindowDimensions,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Sub_header from "../components/Sub_header";
 import Header from "../components/Header";
 import Footer from "../components/Footer";

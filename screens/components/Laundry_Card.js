@@ -1,29 +1,17 @@
-import { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
   Pressable,
-  TextInput,
-  ScrollView,
-  useWindowDimensions,
 } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import getLaundry from "../../query/get_laundry";
-import moment from "moment";
-import react from "react";
 
 export default function LaundryCard(params) {
   const item = params.item;
-  const key = params.key;
   const [isShow, onCHangeShow] = react.useState(false);
   return (
     <View
-      key={key}
       style={{
         margin: 15,
         backgroundColor: "#fff",

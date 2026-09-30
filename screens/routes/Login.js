@@ -1,18 +1,16 @@
 import react, { useState } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
   Pressable,
   TextInput,
-  KeyboardAvoidingView,
-  ScrollView,
   TouchableWithoutFeedback,
   Keyboard,
+  Platform,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Icon from "react-native-vector-icons/Ionicons";
 // import studentLogin from '../../query/get_student_details';
 const windowWidth = Dimensions.get("window").width;

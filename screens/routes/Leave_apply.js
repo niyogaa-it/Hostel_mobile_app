@@ -2,17 +2,13 @@ import { useState } from "react";
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
-  Dimensions,
   Text,
   Pressable,
   TextInput,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
-// import { Header } from 'react-native/Libraries/NewAppScreen';
 import helpers from "../../mics/helpers";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
@@ -20,6 +16,7 @@ import { Formik } from "formik";
 
 import * as yup from "yup";
 import moment from "moment";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Leave_apply() {
   const [number, onChangeNumber] = useState(null);
@@ -37,52 +34,23 @@ export default function Leave_apply() {
   };
 
   const fromhandleConfirm = (date, setFieldValue) => {
-    console.log(dateFrom != "From");
-    var date1, date2, differenceInDays, differenceInTime, month1, month2;
-    if (dateFrom != "From") {
-      date1 = new Date(date);
-      date2 = new Date(dateTo == "To" ? date : dateTo);
-      month1 = new Date(date);
-      month2 = new Date(dateTo == "To" ? date : dateTo);
+    const selectedFromDate = new Date(date);
 
-      console.log("fbmsdnbfmsbdfms", month1.getMonth(), month2.getMonth());
-      console.log("fbmsdnbfmsbdfms 49", date1.getDay(), date2.getDay());
-      differenceInTime = date1.getTime() - date2.getTime();
+    // Validate only if an end date has already been selected
+    if (dateTo !== "To") {
+      const selectedToDate = new Date(dateTo);
 
-      // Convert time difference to days
-      differenceInDays = differenceInTime / (1000 * 3600 * 24);
-      if (
-        date1.getDate() > date2.getDate() ||
-        month1.getMonth() > month2.getMonth()
-      ) {
-        alert("Leave Start date not greterthen end date");
-      } else {
-        setDateFrom(date.toString());
-        setFieldValue("from_date", date.toString());
-        // console.log("A date has been picked: ", date);
-      }
-    } else {
-      date1 = new Date(dateTo);
-      date2 = new Date(date);
-      month1 = new Date(dateTo);
-      month2 = new Date(date);
-
-      console.log("fbmsdnbfmsbdfms", month1.getMonth(), month2.getMonth());
-      console.log("fbmsdnbfmsbdfms 68", date1, date2);
-      differenceInTime = date1.getTime() - date2.getTime();
-      if (
-        date2.getDate() > date1.getDate() ||
-        month2.getMonth() > month1.getMonth()
-      ) {
-        alert("Leave Start date not greterthen end date");
-      } else {
-        // // Convert time difference to days
-        // differenceInDays = differenceInTime / (1000 * 3600 * 24);
-
-        setDateFrom(date.toString());
-        setFieldValue("from_date", date.toString());
+      // From date cannot be after To date
+      if (selectedFromDate.getTime() > selectedToDate.getTime()) {
+        alert("Leave Start date cannot be greater than End date");
+        fromhideDatePicker();
+        return;
       }
     }
+
+    setDateFrom(selectedFromDate.toString());
+    setFieldValue("from_date", selectedFromDate.toString());
+
     fromhideDatePicker();
   };
 
@@ -96,54 +64,23 @@ export default function Leave_apply() {
   };
 
   const tohandleConfirm = (date, setFieldValue) => {
-    var date1, date2, differenceInDays, differenceInTime, month1, month2;
-    console.log(dateTo);
-    if (dateTo != "To") {
-      console.log("60");
+    const selectedDate = new Date(date);
 
-      date1 = new Date(dateFrom == "From" ? date : dateFrom);
-      date2 = new Date(date);
-      month1 = new Date(dateFrom == "From" ? date : dateFrom);
-      month2 = new Date(date);
+    // Validate only if From date is selected
+    if (dateFrom !== "From") {
+      const fromDate = new Date(dateFrom);
 
-      differenceInTime = date1.getTime() - date2.getTime();
-      // Convert time difference to days
-      differenceInDays = differenceInTime / (1000 * 3600 * 24);
-      if (
-        date2.getDate() > date1.getDate() &&
-        month1.getMonth() > month2.getMonth()
-      ) {
-        alert("Leave Start date not greterthen end date");
-      } else {
-        setDateTo(date.toString());
-        setFieldValue("from_date", date.toString());
-        // console.log("A date has been picked: ", date);
-      }
-    } else {
-      date1 = new Date(dateFrom);
-      date2 = new Date(date);
-      month1 = new Date(dateFrom);
-      month2 = new Date(date);
-
-      differenceInTime = date1.getTime() - date2.getTime();
-      if (
-        date2.getDate() > date1.getDate() &&
-        month1.getMonth() > month2.getMonth()
-      ) {
-        alert("Leave Start date not greterthen end date");
-      } else if(
-        month1.getMonth() > month2.getMonth()){
-        // }else if(
-        //   date1.getDate() > date2.getDate() &&
-        //   month2.getMonth() > month1.getMonth()){
-          alert("Leave Start date not greterthen end date");
-
-        }else{
-        setDateTo(date.toString());
-        setFieldValue("to_date", date.toString());
+      // End date cannot be before From date
+      if (selectedDate.getTime() < fromDate.getTime()) {
+        alert("End date cannot be less than Start date");
+        tohideDatePicker();
+        return;
       }
     }
-    // console.log("A date has been picked: ", date);
+
+    setDateTo(selectedDate.toString());
+    setFieldValue("to_date", selectedDate.toString());
+
     tohideDatePicker();
   };
 
@@ -181,10 +118,9 @@ export default function Leave_apply() {
   };
 
   return (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
+        flex: 1,
         backgroundColor: "#fff",
       }}
     >
@@ -230,7 +166,7 @@ export default function Leave_apply() {
                         <DateTimePickerModal
                           isVisible={isDatePickerVisibleFrom}
                           mode="date"
-                          name="from_date"
+                          name={"from_date"}
                           minimumDate={new Date()}
                           onConfirm={(day) =>
                             fromhandleConfirm(day, setFieldValue)
@@ -257,7 +193,9 @@ export default function Leave_apply() {
                               marginLeft: 10,
                             }}
                           >
-                            {moment(dateFrom).format("DD/MM/YYYY")}
+                            {dateFrom === "From"
+                              ? "Start Date"
+                              : moment(dateFrom).format("DD/MM/YYYY")}
                           </Text>
                         </Pressable>
                       </View>
@@ -310,7 +248,9 @@ export default function Leave_apply() {
                               marginLeft: 10,
                             }}
                           >
-                            {moment(dateTo).format("DD/MM/YYYY")}
+                            {dateTo === "To"
+                              ? "End Date"
+                              : moment(dateTo).format("DD/MM/YYYY")}
                           </Text>
                         </Pressable>
                       </View>
@@ -369,7 +309,7 @@ export default function Leave_apply() {
           </Formik>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({

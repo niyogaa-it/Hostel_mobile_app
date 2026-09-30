@@ -1,16 +1,13 @@
-import { useEffect } from "react";
-
-import react, { useState } from "react";
+import react, { useState, useEffect } from "react";
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
   Pressable,
-  TextInput,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Icon from "react-native-vector-icons/Ionicons";
 import helpers from "../../mics/helpers";
 import {

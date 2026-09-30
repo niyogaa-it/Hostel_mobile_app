@@ -1,36 +1,23 @@
 import moment from "moment";
 // import { MaterialIcons } from '@expo/vector-icons';
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react, { useState, useEffect } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
   Linking,
   Dimensions,
   Text,
   Pressable,
-  ActivityIndicator,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
-import getWaterCan from "../../query/get_water_can";
 import helpers from "../../mics/helpers";
 import { useNavigation } from "@react-navigation/native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
-import AntDesign from "react-native-vector-icons/AntDesign";
-import MaterialIcons from "react-native-vector-icons/MaterialIcons";
-import getSubscription, {
-  getSubscribeMyPlanDetails,
-} from "../../query/get_subscriptions";
-import * as WebBrowser from "expo-web-browser";
+import { getSubscribeMyPlanDetails } from "../../query/get_subscriptions";
 import LoadingSrc from "../components/LoadingSrc";
-import style from "react-native-datepicker/style";
 export default function SubscribeMyPlan(props) {
   moment.locale("en");
 

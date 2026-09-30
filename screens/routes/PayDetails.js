@@ -1,56 +1,31 @@
 import moment from "moment";
-// import { MaterialIcons } from '@expo/vector-icons';
-import react, { useCallback, useState } from "react";
-import React, { useEffect, useContext } from "react";
+import React, {  useState, useEffect, } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
-  Linking,
   Dimensions,
   Text,
-  Pressable,
-  ActivityIndicator,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
-import TextFieldNumeric from "../../Components/TextFieldNumeric";
-import TextField from "../../Components/TextField";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
-import getWaterCan from "../../query/get_water_can";
-import helpers from "../../mics/helpers";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
-import AntDesign from "react-native-vector-icons/AntDesign";
-import MaterialIcons from "react-native-vector-icons/MaterialIcons";
-import getSubscription, {
-  getSubscribeMyPlanDetails,
-  getMonthlyPaymentDetails,
-} from "../../query/get_subscriptions";
-import * as WebBrowser from "expo-web-browser";
 import LoadingSrc from "../components/LoadingSrc";
-import style from "react-native-datepicker/style";
-import { format, parse } from "date-fns";
+import { format } from "date-fns";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function PayDetails(props) {
   moment.locale("en");
 
   const { planDetails } = props.route.params;
-  console.log("planDetails==>", planDetails);
-
-  const navigation = useNavigation();
-
   // const navigation = useNavigation();
-  const [data, onChangeLeave] = react.useState(null);
-  const [planType, setPlanType] = React.useState({});
-  //   const [planDetails, setPlanDetails] = react.useState([]);
-  const [paidData, setPaidData] = react.useState([]);
+  const [data, onChangeLeave] = useState(null);
+  const [planType, setPlanType] = useState({});
+  //   const [planDetails, setPlanDetails] = useState([]);
+  const [paidData, setPaidData] = useState([]);
 
-  const [studentData, setStudentData] = react.useState("");
+  const [studentData, setStudentData] = useState("");
 
   const [loading, setLoading] = useState(false);
 
@@ -1036,10 +1011,9 @@ export default function PayDetails(props) {
   return loading ? (
     <LoadingSrc />
   ) : (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
+       flex: 1,
         backgroundColor: "#fff",
       }}
     >
@@ -1092,7 +1066,7 @@ export default function PayDetails(props) {
           </ScrollView>
         </>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 

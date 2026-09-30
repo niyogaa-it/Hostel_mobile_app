@@ -1,25 +1,19 @@
 import moment from "moment";
-import { MaterialIcons } from "@expo/vector-icons";
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react, { useState, useEffect } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
-  Dimensions,
   Text,
   Pressable,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
 import getEmergency from "../../query/get_emergency";
-import helpers from "../../mics/helpers";
 import { useNavigation } from "@react-navigation/native";
 import LoadingSrc from "../components/LoadingSrc";
+import { SafeAreaView } from "react-native-safe-area-context";
+
 export default function Emergency(props) {
   const navigation = useNavigation();
 
@@ -59,23 +53,18 @@ export default function Emergency(props) {
   return loading ? (
     <LoadingSrc />
   ) : (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
-        backgroundColor: "#fff",
+        flex:1
       }}
     >
       <Header />
       <Sub_header title="Emergency" />
-      <ScrollView style={{ height: "auto" }}>
+      <ScrollView style={{ flex:1 }}>
         <View
           style={{
             marginTop: 10,
-            // marginBottom: 10,
             marginRight: 25,
-            flexDirection: "column",
-            alignItems: "flex-end",
           }}
         >
           <Pressable
@@ -177,7 +166,7 @@ export default function Emergency(props) {
           </View>
         ))}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({

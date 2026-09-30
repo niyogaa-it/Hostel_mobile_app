@@ -2,16 +2,13 @@ import react, { useState } from "react";
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
   Pressable,
-  TextInput,
-  ScrollView,
-  FlatList,
   useWindowDimensions,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { TabView, SceneMap } from "react-native-tab-view";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -30,7 +27,7 @@ export default function Leave_application() {
   return loading ? (
     <LoadingSrc />
   ) : (
-    <SafeAreaView>
+    <SafeAreaView style={{flex:1}}>
       <Header />
       <Sub_header title="Leave Application" />
       <View
@@ -62,13 +59,13 @@ export default function Leave_application() {
           </Pressable>
         </View>
       </View>
-      <View>
+  
         {tab == "active" ? (
           <Leave_active_component setLoading={setLoading} />
         ) : (
           <Leave_past_component setLoading={setLoading} />
         )}
-      </View>
+   
       <Footer />
     </SafeAreaView>
   );

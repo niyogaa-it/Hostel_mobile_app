@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "258148564625",
+    "project_id": "rmh-connect",
+    "storage_bucket": "rmh-connect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:258148564625:android:eacb404cee834ededb4930",
+        "android_client_info": {
+          "package_name": "com.ranimeyyamiahostel.ranimeyyamiahostel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGwff2akMsC8oK4-waMTTo4oRKZCdt2qY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

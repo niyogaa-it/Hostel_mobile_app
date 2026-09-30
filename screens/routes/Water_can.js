@@ -1,18 +1,11 @@
 import moment from "moment";
-import { MaterialIcons } from "@expo/vector-icons";
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react, { useState, useEffect } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
-  Dimensions,
   Text,
   Pressable,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
@@ -20,6 +13,7 @@ import getWaterCan from "../../query/get_water_can";
 import helpers from "../../mics/helpers";
 import { useNavigation } from "@react-navigation/native";
 import LoadingSrc from "../components/LoadingSrc";
+import { SafeAreaView } from "react-native-safe-area-context";
 export default function Emergency(props) {
   const navigation = useNavigation();
 
@@ -59,10 +53,9 @@ export default function Emergency(props) {
   return loading ? (
     <LoadingSrc />
   ) : (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
+        flex:1,
         backgroundColor: "#fff",
       }}
     >
@@ -168,7 +161,7 @@ export default function Emergency(props) {
           </View>
         ))}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({

@@ -2,27 +2,28 @@ import react, { useState } from "react";
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
+  Pressable
 } from "react-native";
 
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import Pressable from "react-native/Libraries/Components/Pressable/Pressable";
 import { useNavigation } from "@react-navigation/native";
 import Sub_header from "../components/Sub_header";
+import { SafeAreaView } from "react-native-safe-area-context";
 // import { Dimensions } from 'react-native-web';
 export default function Daily_menu() {
   const navigation = useNavigation();
-  const [number, onChangeNumber] = react.useState(null);
+  const [number, onChangeNumber] = useState(null);
   return (
     <SafeAreaView style={{ marginTop: 0, backgroundColor: "#fff",flex:1 }}>
       <Header />
 
       <Sub_header title="Menu" />
-      <View style={{ marginTop: 0,  }}>
+
+      <View style={{ flex:1}}>
         <View style={[styles.overlay, { height: Dimensions.get('window').height }]} />
 
         <View
@@ -71,8 +72,6 @@ export default function Daily_menu() {
               style={{
                 width: 50,
                 height: 50,
-                left: Dimensions.get("window").width / 15,
-                // justifyContent: "flex-start",
               }}
               source={require("../../assets/temp_icons/icons10.png")}
             />
@@ -99,8 +98,6 @@ export default function Daily_menu() {
               style={{
                 width: 50,
                 height: 50,
-                left: Dimensions.get("window").width / 15,
-                // justifyContent: "flex-start",
               }}
               source={require("../../assets/temp_icons/icons10.png")}
             />
@@ -126,12 +123,6 @@ export default function Daily_menu() {
               style={{
                 width: 50,
                 height: 50,
-                left: Dimensions.get("window").width / 15,
-                shadowColor: "#4e4e4e",
-                // shadowRadius: 10,
-                // shadowOpacity: 10,
-
-                // justifyContent: "flex-start",
               }}
               source={require("../../assets/temp_icons/icons10.png")}
             />
@@ -158,8 +149,6 @@ export default function Daily_menu() {
               style={{
                 width: 50,
                 height: 50,
-                left: Dimensions.get("window").width / 15,
-                // justifyContent: "flex-start",
               }}
               source={require("../../assets/temp_icons/icons10.png")}
             />
@@ -182,21 +171,18 @@ export default function Daily_menu() {
             source={require("../../assets/veg.jpg")}
           />
           <Text style={[{...styles.label,textTransform:'uppercase'}]}>Non-Veg (Plan 2)</Text>
-          <View>
+     
             <Image
               style={{
                 width: 50,
                 height: 50,
-                left: Dimensions.get("window").width / 15,
                 // justifyContent: "flex-start",
               }}
               source={require("../../assets/temp_icons/icons10.png")}
             />
-            {/* <MaterialIcons name="arrow-forward-ios" size={30} color="#601d6a" /> */}
-          </View>
         </Pressable>
       </View>
-      <Footer />
+      {/* <Footer /> */}
     </SafeAreaView>
   );
 }
@@ -212,11 +198,10 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 10,
-    width: "80%",
+    width: "90%",
     backgroundColor: "#ebebeb",
     borderTopLeftRadius: 100,
     borderBottomLeftRadius: 100,
-
     borderTopRightRadius: 40,
     borderBottomRightRadius: 40,
     marginLeft: "5%",
@@ -226,7 +211,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     lineHeight: 22,
-    letterSpacing: 1.0,
+    letterSpacing: 1,
     fontWeight: "500",
   },
   overlay: {
@@ -234,7 +219,6 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 0,
     top: 0,
-    // opacity: 0.5,
     height: "100%",
     backgroundColor: "#883495",
     width: 100,

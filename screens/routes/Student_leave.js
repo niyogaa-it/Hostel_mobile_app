@@ -1,23 +1,17 @@
 import moment from "moment";
-import { MaterialIcons } from "@expo/vector-icons";
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react, { useEffect } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
-  Dimensions,
   Text,
   Pressable,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
 import getLeaves from "../../query/get_leaves";
 import helpers from "../../mics/helpers";
+import { SafeAreaView } from "react-native-safe-area-context";
 export default function Student_leave() {
   moment.locale("en");
   // const navigation = useNavigation();
@@ -28,6 +22,7 @@ export default function Student_leave() {
   }, []);
   function getData() {
     getLeaves().then((data) => {
+      console.log('get leaves', data)
       if (data.status === 200) {
         var res = data.result;
         if (res != undefined) {
@@ -43,7 +38,7 @@ export default function Student_leave() {
       }
     });
   }
-  approveLeave = async (id, status) => {
+  const approveLeave = async (id, status) => {
     if (status == 1) {
       try {
         var res = await helpers.postMethod("/student/secure/guardian/approve", {
@@ -64,16 +59,15 @@ export default function Student_leave() {
     }
   };
   return (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
+        flex:1,
         backgroundColor: "#fff",
       }}
     >
       <Header />
       <Sub_header title="Leave Application" />
-      <ScrollView style={{ height: "auto" }}>
+      <ScrollView style={{ flex:1 }}>
         {listOfLeaves.map((item, key) => (
           <View
             key={key}
@@ -81,7 +75,6 @@ export default function Student_leave() {
               marginTop: 5,
               backgroundColor: "#fff",
               borderRadius: 10,
-              height: "auto",
               padding: 20,
             }}
           >
@@ -195,12 +188,11 @@ export default function Student_leave() {
           </View>
         ))}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({
   container: {
-    //  flex: 4,
     flexDirection: "column",
   },
   field: {

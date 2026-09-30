@@ -1,26 +1,16 @@
-import { MaterialIcons } from "@expo/vector-icons";
 import {
   View,
-  Text,
-  Image,
-  TouchableOpacity,
-  ScrollView,
-  Dimensions,
-  SafeAreaView,
   StyleSheet,
-  Alert,
   ActivityIndicator,
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
-import { StackActions, useNavigation } from "@react-navigation/native";
-import helpers from "../../mics/helpers";
 import WebView from "react-native-webview";
 import { getRules } from "../../query/get_feedback";
 import { useEffect, useState } from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 function RulesAndRegulations() {
-  const navigation = useNavigation();
 
   const [rules, setRules] = useState(null);
 
@@ -30,7 +20,6 @@ function RulesAndRegulations() {
       if (data.status === 200) {
         console.log(data.result);
         setRules(data?.result);
-        // onCHangeEvent(true);
       } else {
         console.log("error");
         alert(data.message);
@@ -38,10 +27,9 @@ function RulesAndRegulations() {
     });
   }, []);
   return (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
+       flex:1,
         backgroundColor: "#fff",
       }}
     >
@@ -52,7 +40,7 @@ function RulesAndRegulations() {
           source={{ uri: rules?.['url'] }}
           style={{ flex: 1 }}
           startInLoadingState={true}
-          onShouldStartLoadWithRequest={() => {
+          onShouldStartLoadWithRequest={(request) => {
             return request.url.startsWith(rules?.url);
           }}
           renderLoading={() => (
@@ -62,7 +50,7 @@ function RulesAndRegulations() {
           )}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

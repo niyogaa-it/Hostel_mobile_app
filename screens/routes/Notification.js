@@ -1,33 +1,22 @@
 import moment from "moment";
-import { MaterialIcons } from "@expo/vector-icons";
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
-  Dimensions,
   Text,
-  Pressable,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
-import getLeaves from "../../query/get_leaves";
 import helpers from "../../mics/helpers";
 import InView from "react-native-component-inview";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Student_leave(props) {
   const listOfLeaves = props.route.params.list_notification;
   return (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
-        backgroundColor: "#fff",
+        flex:1
       }}
     >
       <Header />
@@ -106,7 +95,7 @@ export default function Student_leave(props) {
           </InView>
         ))}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({

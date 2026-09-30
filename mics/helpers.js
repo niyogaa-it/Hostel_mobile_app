@@ -2,8 +2,8 @@ import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 
 var instance = axios.create({
-  baseURL: "https://api.ranimeyyammaihostel.org", //production
-  //  baseURL: "http://hostelapi.indusnettechnologies.com:8105", // staging
+  // baseURL: "https://api.ranimeyyammaihostel.org", //production
+   baseURL: "http://hostelapi.indusnettechnologies.com:8105", // staging
 
   headers: {
     "Content-Type": "application/json",

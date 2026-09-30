@@ -1,8 +1,6 @@
 import react, { useEffect, useState } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
   Dimensions,
   Text,
@@ -11,13 +9,13 @@ import {
   ScrollView,
   ImageBackground,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Dropdown } from "react-native-element-dropdown";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import Sub_header from "../components/Sub_header";
 import Header from "../components/Header";
-import Footer from "../components/Footer";
 import getStudentDetails from "../../query/get_student_details";
 import Icon from "react-native-vector-icons/FontAwesome";
 import * as ImagePicker from "expo-image-picker";
@@ -57,7 +55,7 @@ export default function Profile() {
         ChangeImage(data.photo[0].StudimagepathBase);
         setValue(data.photo[0].docs_name);
         ChangeName(res.SFname);
-        ChangeRoom(res.room_id.toString());
+        ChangeRoom(res.room_id?.toString());
         ChangeNumber(res.SmobNo);
         ChangeEmail(res.StudEmail);
         ChangeType(res.food_preference);
@@ -70,19 +68,19 @@ export default function Profile() {
   }
   const pickImage = async () => {
     // No permissions request is necessary for launching the image library
-    let result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.All,
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: 'images',
       allowsEditing: true,
       aspect: [4, 3],
       quality: 1,
       base64: true,
     });
-
-    if (result.base64) {
+    if (result.assets?.length) {
       // console.log('data:image/jpeg;base64,'+result.base64);
       var res = await helpers.postMethod("/student/secure/profile/change", {
-        StudimagepathBase: result.base64,
+        StudimagepathBase: result.assets[0].base64,
       });
+      console.log('ressss', res)
       var data = res.data;
       if (data.status == 200) {
         getData();
@@ -95,19 +93,18 @@ export default function Profile() {
 
   const docsImage = async () => {
     // No permissions request is necessary for launching the image library
-    let result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.All,
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: 'images',
       allowsEditing: true,
       // aspect: [4, 3],
       quality: 1,
       base64: true,
     });
 
-    if (result.base64) {
-      // console.log('data:image/jpeg;base64,'+result.base64);
-      var res = await helpers.postMethod("/student/secure/profile/docs", {
+    if (result.assets?.length) {
+      const res = await helpers.postMethod("/student/secure/profile/docs", {
         docs_name: value,
-        docs_image: result.base64,
+        docs_image: result?.assets[0].base64,
       });
       var data = res.data;
       if (data.status == 200) {
@@ -143,7 +140,6 @@ export default function Profile() {
             <ImageBackground
               source={{ uri: image }}
               resizeMode={"cover"}
-              // imageStyle={}
               borderRadius={100}
               style={{
                 alignContent: "center",
@@ -155,6 +151,7 @@ export default function Profile() {
                 flex: 1,
               }}
             >
+              {!image &&
               <Icon
                 style={{
                   marginTop: 20,
@@ -162,15 +159,7 @@ export default function Profile() {
                 name="camera"
                 size={30}
                 color="#939393"
-              />
-              <Text
-                style={{
-                  marginTop: 10,
-                }}
-              >
-                {" "}
-                Image
-              </Text>
+              />}
             </ImageBackground>
           </Pressable>
           <View style={styles.field}>
@@ -264,12 +253,7 @@ export default function Profile() {
             </View>
             <Pressable
               style={[
-                styles.button,
-                {
-                  justifyContent: "center",
-                  marginRight: 20,
-                  marginTop: 10,
-                },
+                styles.button
               ]}
               onPress={() => {
                 navigation.goBack();
@@ -299,7 +283,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     elevation: 1,
     backgroundColor: "#601d6a",
-    marginLeft: 25,
+    marginLeft: 20,
+    marginRight: 20,
+    marginTop: 24,
   },
   button1: {
     alignItems: "center",

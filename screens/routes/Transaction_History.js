@@ -1,30 +1,20 @@
 import moment from "moment";
 import { MaterialIcons } from "@expo/vector-icons";
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react, { useState, useEffect } from "react";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
-  Dimensions,
   Text,
-  Pressable,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
   TouchableOpacity,
   Linking,
-  Platform,
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
-import getEmergency from "../../query/get_emergency";
-import helpers from "../../mics/helpers";
 import { useNavigation } from "@react-navigation/native";
 import getTransactionHistory from "../../query/get_transaction_history";
-import * as FileSystem from "expo-file-system";
 import WebView from "react-native-webview";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Emergency(props) {
   const navigation = useNavigation();
@@ -32,19 +22,11 @@ export default function Emergency(props) {
   const [supported, setSupport] = useState(false);
   const downloadReceipt = async (url) => {
     let downloadUrl = "https://api.ranimeyyammaihostel.org/public/" + url;
-
-    // if (Platform.OS == "android") {
-    //   downloadLink =
-    //     "https://drive.google.com/viewerng/viewer?embedded=true&url=" +
-    //     downloadLink;
-    // }
-
+    console.log("downloadUrl", downloadUrl);
     let supportedDoc = await Linking.canOpenURL(downloadUrl);
     setSupport(supportedDoc);
     if (supportedDoc) {
       setDownloadLink(downloadUrl);
-      // await Linking.openURL(downloadLink);
-      // await FileSystem.getContentUriAsync(downloadLink);
     } else {
       alert("unable to open pdf file");
     }
@@ -119,10 +101,9 @@ export default function Emergency(props) {
     });
   }
   return (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
+        flex:1,
         backgroundColor: "#f5f5f5",
       }}
     >
@@ -209,7 +190,7 @@ export default function Emergency(props) {
           </View>
         ) : null}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({

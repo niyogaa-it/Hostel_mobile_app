@@ -2,11 +2,8 @@ import { MaterialIcons } from "@expo/vector-icons";
 import {
   View,
   Text,
-  Image,
   TouchableOpacity,
   ScrollView,
-  Dimensions,
-  SafeAreaView,
   StyleSheet,
   Alert,
 } from "react-native";
@@ -14,32 +11,32 @@ import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import helpers from "../../mics/helpers";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 function DrawerMenu() {
   const navigation = useNavigation();
 
   return (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
         backgroundColor: "#fff",
       }}
     >
       <Header />
       <Sub_header title="Menu" />
       <ScrollView style={{ marginBottom: "20%", height: "auto" }}>
-        <TouchableOpacity onPress={() => Alert.alert('Under Progress')}>
-          <View style={styles.row}>
-            <TouchableOpacity style={styles.field} onPress={()=>navigation.navigate('RulesAndRegulations')}>
-              <View>
-                <Text style={styles.label}>Rules and Regulations</Text>
-                {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
-              </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
-            </TouchableOpacity>
-          </View>
-        </TouchableOpacity>
+        <View style={styles.row}>
+          <TouchableOpacity
+            style={styles.field}
+            onPress={() => navigation.navigate("RulesAndRegulations")}
+          >
+            <View>
+              <Text style={styles.label}>Rules and Regulations</Text>
+              {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
+            </View>
+            <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
+          </TouchableOpacity>
+        </View>
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("Leave_application");
@@ -51,7 +48,7 @@ function DrawerMenu() {
                 <Text style={styles.label}>Leave Application</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
@@ -66,7 +63,7 @@ function DrawerMenu() {
                 <Text style={styles.label}>Laundry</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
@@ -81,7 +78,7 @@ function DrawerMenu() {
                 <Text style={styles.label}>Feedback and Queries</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
@@ -96,7 +93,7 @@ function DrawerMenu() {
                 <Text style={styles.label}>Daily Menu</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
@@ -112,7 +109,7 @@ function DrawerMenu() {
                 <Text style={styles.label}>Events</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
@@ -127,7 +124,7 @@ function DrawerMenu() {
                 <Text style={styles.label}>Emergency</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
@@ -142,7 +139,7 @@ function DrawerMenu() {
                 <Text style={styles.label}>Water Can</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
@@ -157,7 +154,7 @@ function DrawerMenu() {
                 <Text style={styles.label}>Payment Fees</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
@@ -172,10 +169,20 @@ function DrawerMenu() {
                 <Text style={styles.label}>My Profile</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.field, styles.row]}
+            onPress={() => navigation.navigate("TermsConditions")}
+          >
+            <View>
+              <Text style={styles.label}>Terms & Conditions</Text>
+              {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
+            </View>
+            <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
+          </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
             helpers.removeToken();
@@ -190,12 +197,12 @@ function DrawerMenu() {
                 <Text style={styles.label}>Logout</Text>
                 {/* <Text style={ styles.lsubabel }>My Payment did not get update</Text> */}
               </View>
-              <MaterialIcons name="arrow-forward-ios" size={30} color="#ccc" />
+              <MaterialIcons name="arrow-forward-ios" size={24} color="#ccc" />
             </View>
           </View>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 

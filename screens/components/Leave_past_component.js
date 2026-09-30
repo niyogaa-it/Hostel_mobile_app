@@ -1,17 +1,11 @@
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import react, { useEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 import {
   StyleSheet,
-  Image,
-  SafeAreaView,
   View,
-  Dimensions,
   Text,
   Pressable,
-  TextInput,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
 import getLeaves from "../../query/get_leaves";
 import moment from "moment";
@@ -51,15 +45,7 @@ export default function Leave_active_component(props) {
   }
 
   return (
-    <>
-      <View
-        style={{
-          marginTop: 0,
-          height: "82.5%",
-          backgroundColor: "#f5f5f5",
-        }}
-      >
-        <ScrollView>
+        <ScrollView style={styles.container}>
           {listOfLeaves.map((item, key) =>
             new Date(item.from).valueOf() >=
             new Date().setHours(0).valueOf() ? (
@@ -68,7 +54,7 @@ export default function Leave_active_component(props) {
               <View
                 key={key}
                 style={{
-                  marginTop: 5,
+                  marginTop: 16,
                   backgroundColor: "#fff",
                   width: "90%",
                   alignSelf: "center",
@@ -201,16 +187,14 @@ export default function Leave_active_component(props) {
               </View>
             )
           )}
+          <View style={styles.spacer}/>
         </ScrollView>
-      </View>
-    </>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 4,
-    flexDirection: "column",
+    flex: 1,
   },
   field: {},
   button: {
@@ -229,7 +213,7 @@ const styles = StyleSheet.create({
     // borderRadius: 10,
     // elevation: 1,
     height: 30,
-    width:'42%',
+    width: "42%",
     backgroundColor: "#601d6a",
   },
   label: {
@@ -249,7 +233,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 18,
     letterSpacing: 0.25,
-    textAlign:'center',
+    textAlign: "center",
     color: "white",
   },
+  spacer:{
+    height: 100
+  }
 });

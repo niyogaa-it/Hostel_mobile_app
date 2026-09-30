@@ -1,31 +1,26 @@
-import { MaterialIcons } from "@expo/vector-icons";
-import react, { useState } from "react";
-import React, { useEffect, useContext } from "react";
+import React, { useEffect, useState } from "react";
 
 import {
   View,
   Text,
   Image,
-  TouchableOpacity,
   ScrollView,
-  Dimensions,
-  SafeAreaView,
   StyleSheet,
+  Pressable
 } from "react-native";
 import Header from "../components/Header";
 import Sub_header from "../components/Sub_header";
-import { useNavigation } from "@react-navigation/native";
 import getEvents from "../../query/get_events";
 import Moment from "moment";
 import LoadingSrc from "../components/LoadingSrc";
-import Pressable from "react-native/Libraries/Components/Pressable/Pressable";
+import ImageViewerModal from "../components/ImageViewerModal";
+import { SafeAreaView } from "react-native-safe-area-context";
 function Events() {
   Moment.locale("en");
-  const navigation = useNavigation();
-  const [listOfEvents, onChangeNumber] = react.useState([]);
+  const [listOfEvents, onChangeNumber] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [isEvennt, onCHangeEvent] = react.useState(false);
   const [tab, setTab] = useState("active");
+  const [selectedImageUri, setSelectedImageUri] = useState(null);
   useEffect(() => {
     eventsApiCall();
   }, []);
@@ -45,25 +40,49 @@ function Events() {
     });
   };
 
-  // const renderItem = ({item}) => {
-  //   return (
+  const renderEvent = (item) => (
+    <View key={item.id || item.event_id || item.event_start_date} style={styles.eventCard}>
+      <View style={styles.dateBadge}>
+        <Text style={styles.dateText}>
+          {Moment(item?.event_start_date).format("DD\nMMM")}
+        </Text>
+      </View>
 
-  //   )
-  // }
+      <View style={styles.eventContent}>
+        <Pressable
+          style={styles.eventImageButton}
+          onPress={() => setSelectedImageUri(item?.image_url)}
+          accessibilityRole="button"
+          accessibilityLabel={`View ${item?.event_name || "event"} image`}
+        >
+          <Image
+            style={styles.eventImage}
+            loadingIndicatorSource={{
+              uri: "https://miro.medium.com/max/882/1*8NJgObmgEVhNWVt3poeTaA.gif",
+            }}
+            source={{ uri: item?.image_url }}
+          />
+        </Pressable>
+        <Text style={styles.eventTitle} numberOfLines={2}>
+          {item?.event_name}
+        </Text>
+        <Text style={styles.eventDescription}>{item?.des}</Text>
+      </View>
+    </View>
+  );
 
   return loading ? (
     <LoadingSrc />
   ) : (
-    <View
+    <SafeAreaView
       style={{
-        marginTop: 0,
-        height: "100%",
+        flex:1,
         backgroundColor: "#fff",
       }}
     >
       <Header />
       <Sub_header title="Events" />
-      <ScrollView style={{ marginBottom: "0%", height: "auto" }}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
         <View
           style={{
             backgroundColor: "#601d6a",
@@ -89,190 +108,86 @@ function Events() {
                 setTab("past");
               }}
             >
-              <Text style={[styles.text]}>Up Coming</Text>
+              <Text style={[styles.text]}>Upcoming</Text>
             </Pressable>
           </View>
         </View>
-        <>
-        {tab == "active" ? (
-          <View>
-            {listOfEvents.map((item, key) => {
-              return Moment(item.event_start_date) <= Moment.now() ? (
-                <View
-                  key={key}
-                  style={{
-                    // opacity: 0.3,
-                    padding: 15,
-                    flexDirection: "row",
-                  }}
-                >
-                  <View
-                    style={{
-                      marginTop: 10,
-                      borderRadius: 100,
-                      width: 50,
-                      height: 50,
-                      borderWidth: 5,
-                      borderColor: "#601d6a",
-                      backgroundColor: "#601d6a",
-                    }}
-                  >
-                    <Text
-                      style={{
-                        alignSelf: "center",
-                        padding: 5,
-                        fontSize: 11,
-
-                        color: "white",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      {new Date(item?.event_start_date).getDate() +
-                        " " +
-                        monthNames[new Date(item?.event_start_date).getMonth()] +
-                        " " +
-                        new Date(item?.event_start_date).getFullYear()}
-                    </Text>
-                  </View>
-                  <View
-                    style={{
-                      paddingRight: 10,
-                      padding: 15,
-                      marginRight: 30,
-                    }}
-                  >
-                    <Image
-                      style={{
-                        width: Dimensions.get("window").width / 3,
-                        height: Dimensions.get("window").width / 3,
-                        justifyContent: "flex-start",
-                        // br
-                      }}
-                      loadingIndicatorSource={{
-                        uri: "https://miro.medium.com/max/882/1*8NJgObmgEVhNWVt3poeTaA.gif",
-                      }}
-                      source={{
-                        uri: item?.image_url,
-                      }}
-                    />
-                    <Text
-                      style={{
-                        fontSize: 20,
-                        marginVertical: 5,
-                        fontWeight: "bold",
-                      }}
-                      key={key}
-                    >
-                      {item?.event_name}
-                    </Text>
-                    <Text>{item?.des}</Text>
-                  </View>
-                </View>
-              ) : null;
-            })}
-          </View>
-        ) : (
-          <View>
-            {listOfEvents.map((item, key) => {
-              return Moment(item?.event_start_date) >= Moment.now() ? (
-                <View
-                  key={key}
-                  style={{
-                    padding: 15,
-                    flexDirection: "row",
-                  }}
-                >
-                  <View
-                    style={{
-                      // marginTop: 10,
-                      borderRadius: 100,
-                      width: 50,
-                      height: 50,
-                      borderWidth: 5,
-                      borderColor: "#601d6a",
-                      backgroundColor: "#601d6a",
-                    }}
-                  >
-                    <Text
-                      style={{
-                        alignSelf: "center",
-                        padding: 5,
-                        fontSize: 11,
-
-                        color: "white",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      {new Date(item?.event_start_date).getDate() +
-                        " " +
-                        monthNames[new Date(item?.event_start_date).getMonth()] +
-                        " " +
-                        new Date(item?.event_start_date).getFullYear()}
-                    </Text>
-                  </View>
-                  <View
-                    style={
-                      {
-                        // width: '90%',
-                        // padding: 15,
-                        // marginRight: 30,
-                        // alignSelf: 'center'
-                      }
-                    }
-                  >
-                    <Image
-                      style={{
-                        width: Dimensions.get("window").width / 3,
-                        height: Dimensions.get("window").width / 3,
-                        justifyContent: "flex-start",
-                        marginLeft: Dimensions.get("window").width / 6.5,
-                      }}
-                      source={{
-                        uri: item?.image_url,
-                      }}
-                    />
-                    <Text
-                      style={{
-                        fontSize: 20,
-                        marginVertical: 5,
-                        fontWeight: "bold",
-                      }}
-                      key={key}
-                    >
-                      {item?.event_name}
-                    </Text>
-                    <View style={{ width: "90%" }}>
-                      <Text>{item?.des}</Text>
-                    </View>
-                  </View>
-                </View>
-              ) : null;
-            })}
-          </View>
-        )}
-        </>
+        <View>
+          {listOfEvents
+            .filter((item) =>
+              tab === "active"
+                ? Moment(item?.event_start_date).isSameOrBefore(Moment.now())
+                : Moment(item?.event_start_date).isSameOrAfter(Moment.now())
+            )
+            .map(renderEvent)}
+        </View>
       </ScrollView>
-    </View>
+      <ImageViewerModal
+        visible={Boolean(selectedImageUri)}
+        imageUri={selectedImageUri}
+        onClose={() => setSelectedImageUri(null)}
+      />
+    </SafeAreaView>
   );
 }
 
 export default Events;
 
-const monthNames = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
 const styles = StyleSheet.create({
+  scrollContent: {
+    paddingBottom: 24,
+  },
+  eventCard: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    columnGap: 16,
+  },
+  dateBadge: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: "#601d6a",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+  dateText: {
+    color: "white",
+    fontSize: 11,
+    lineHeight: 13,
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+  eventContent: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: "stretch",
+  },
+  eventImage: {
+    width: "100%",
+    aspectRatio: 16 / 9,
+    borderRadius: 12,
+  },
+  eventImageButton: {
+    width: "100%",
+  },
+  eventTitle: {
+    width: "100%",
+    fontSize: 18,
+    lineHeight: 22,
+    marginTop: 10,
+    marginBottom: 4,
+    fontWeight: "bold",
+    flexShrink: 1,
+  },
+  eventDescription: {
+    width: "100%",
+    fontSize: 13,
+    lineHeight: 18,
+    flexShrink: 1,
+  },
   container: {
     //  flex: 4,
     flexDirection: "column",
